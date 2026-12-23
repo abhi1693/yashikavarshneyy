@@ -1,0 +1,52 @@
+// Module scope keeps names such as `status` separate from browser globals.
+export {}
+const queue = document.querySelector<HTMLElement>('#queue')!
+const sort = document.querySelector<HTMLButtonElement>('#sort')!
+const desks = [...queue.children]
+const dispatch = queue.querySelector<HTMLElement>('[data-order="0"]')!
+const people = document.querySelectorAll<HTMLButtonElement>('.person')
+const reason = document.querySelector<HTMLOutputElement>('#reason')!
+const receipt = document.querySelector<HTMLOutputElement>('#receipt')!
+const assign = document.querySelector<HTMLButtonElement>('#assign')!
+const status = document.querySelector<HTMLElement>('#status')!
+const explanations = [
+ reason.textContent!,
+ 'Dev is available for both hours. You can assign the full shift.',
+ 'Noor is busy until 15:00. The first hour would still be open.'
+]
+let choice = 0
+let assigned = false
+function refresh(){
+ const urgent = sort.getAttribute('aria-pressed')==='true'
+ const order = assigned?[desks[1],desks[0],dispatch]:[...desks].reverse()
+ queue.replaceChildren(...(urgent?order:desks))
+ const badge = dispatch.querySelector('strong')!
+ badge.textContent = assigned?'Dev · Covered':'In 1 hour'
+ badge.className = assigned?'ok':'hot'
+ status.textContent = assigned?'Covered':'Open'
+ status.className = badge.className
+ receipt.textContent = assigned?'Dev is covering Dispatch for both hours. Returns still needs cover at 17:00.':explanations[choice]
+ assign.textContent=assigned?'Undo assignment':choice===1?'Assign Dev':'Choose someone else'
+}
+sort.onclick=()=>{
+ sort.setAttribute('aria-pressed',String(sort.getAttribute('aria-pressed')!=='true'))
+ refresh()
+}
+people.forEach((person,index)=>person.onclick=()=>{
+ choice=index
+ people.forEach(b=>b.setAttribute('aria-pressed',String(b===person)))
+ reason.textContent=explanations[index]
+ refresh()
+})
+assign.onclick=()=>{
+ if(!assigned && choice!==1){
+  location.hash='patterns'
+  return
+ }
+ if(assigned) choice=1
+ assigned=!assigned
+ if(!assigned)people[1].click()
+ refresh()
+ if(!assigned)receipt.textContent='Assignment undone. Dispatch is open again. Dev is still available.'
+}
+refresh()

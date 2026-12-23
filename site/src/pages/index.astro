@@ -1,0 +1,98 @@
+---
+import "../style.css";
+import font from "@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url";
+const base = import.meta.env.BASE_URL;
+const email = "yashikavarshney.yv@gmail.com";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yashika Varshney · Product Designer</title>
+    <meta name="description" content="Yashika Varshney is a product designer working on enterprise experiences, design systems and motion. See her concepts, motion work and AI experiments." />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Start in the 3D layout, so nothing moves when the scene arrives.
+      document.documentElement.classList.add("starting");
+      if (!navigator.connection?.saveData) document.documentElement.classList.add("in-3d");
+    </script>
+    <link rel="icon" href={base + "flower.svg"} />
+  </head>
+  <body>
+    <header>
+      <a href="#home" class="brand"><span>Yashika Varshney <small>Product Designer</small></span></a>
+      <nav><a href="#about">About</a><a href="#icons">Work</a><a href="#contact">Contact</a></nav>
+    </header>
+    <div class="studio" aria-hidden="true">
+      <svg class="title" viewBox="0 0 1000 190"><text x="0" y="178" textLength="985" lengthAdjust="spacingAndGlyphs">YASHIKA</text></svg>
+      <img id="portrait" src={base + "portrait.webp"} alt="" fetchpriority="high" />
+      <canvas id="world"></canvas>
+    </div>
+    <main>
+      <section id="home" style="--length:2"><div>
+        <h1>I design for the moment someone asks, “What do I do next?”</h1>
+        <a class="cta" href="#icons">See my work</a>
+      </div></section>
+      <section id="about" style="--length:1.5"><div class="intro">
+        <h2>Product designer. Creative thinker. Professional overthinker.</h2>
+        <p>I work on enterprise experiences, design systems and motion. I like to start with a small question. <span class="question">What needs someone’s attention right now?</span></p>
+        <p>From there I understand, explore, design, iterate and ship.</p>
+      </div></section>
+      <section id="icons" style="--length:2"><div class="piece">
+        <h2>I tried to book a Rapido ride and opened Blinkit instead.</h2>
+        <p>Both icons are yellow with a short black name. My post on why that matters for UX drew 1,148 reactions and 164 comments.</p>
+        <div class="options"><button aria-pressed="true">Look closely</button><button aria-pressed="false">Glance</button></div>
+        <div class="notes"><p>With time to read, every app is easy to tell apart.</p><p hidden>In a hurry, you see colour before words. Now find Rapido.</p></div>
+        <img class="flat" src={base + "work/icons.webp"} alt="Ten app icons, including the yellow Blinkit, Rapido and Ikea icons" loading="lazy" />
+      </div></section>
+      <section id="rewind" style="--length:2.7"><div class="piece">
+        <h2>The 80s are back. Why are brands still playing it safe?</h2>
+        <p>Rewind 80s is a campaign concept for Myntra. Neon type, cassettes and checkerboards carry one loud idea from the poster to the category icons.</p>
+        <div class="options"><button aria-pressed="true">Poster</button><button aria-pressed="false">Campaign</button><button aria-pressed="false">Mood board</button></div>
+        <div class="notes"><p>Chrome lettering, a cassette and a disco ball set the scene.</p><p hidden>The same lettering over a sunset campaign image.</p><p hidden>Denim, mixtapes, sneakers and old TVs, all in pink.</p></div>
+        <img class="flat" src={base + "work/rewind.webp"} alt="Myntra Rewind 80s campaign poster with neon lettering" loading="lazy" />
+      </div></section>
+      <section id="valentine" style="--length:2"><div class="piece">
+        <h2>One moment, two apps.</h2>
+        <p>A Valentine’s concept that connects Zomato and District. A QR code on the delivery bag links dinner at home with a night out.</p>
+        <div class="options"><button aria-pressed="true">The idea</button><button aria-pressed="false">The screens</button></div>
+        <div class="notes"><p>A QR code on the bag leads to the next part of the evening.</p><p hidden>The Zomato order comes first, then a District booking, each in its own colours.</p></div>
+        <img class="flat" src={base + "work/valentine.webp"} alt="Illustration of a girl holding a Zomato bag with a QR code" loading="lazy" />
+      </div></section>
+      <section id="motion" style="--length:2.7"><div class="piece">
+        <h2>Waiting can be worth watching.</h2>
+        <p>I use motion to tell people what is happening while they wait.</p>
+        <div class="options"><button aria-pressed="true">Order status</button><button aria-pressed="false">A sip of water</button><button aria-pressed="false">Figma × Lottie</button></div>
+        <div class="notes"><p>From animation to interface: a cross-tool experiment that turns a packing animation into an order screen.</p><p hidden>A small everyday action becomes a loading screen. “This might take a sip, while you take one too.”</p><p hidden>A look at Figma Motion and LottieFiles, and what they make possible together.</p></div>
+        <img class="flat" src={base + "work/order.webp"} alt="Order status screen with an animated paper bag being packed" loading="lazy" />
+      </div></section>
+      <section id="ai" style="--length:2"><div class="piece">
+        <h2>AI can support the design process. It doesn’t replace it.</h2>
+        <p>I test AI tools the way I test ideas: with a real brief and a critical eye.</p>
+        <div class="options"><button aria-pressed="true">Travel planner</button><button aria-pressed="false">Eight tools, one prompt</button></div>
+        <div class="notes"><p>Three directions for an AI-powered travel app, explored with UX Pilot and refined by hand.</p><p hidden>I gave eight AI design tools the same dog-grooming app and compared what came back.</p></div>
+        <img class="flat" src={base + "work/planner.webp"} alt="Three mobile screens for an AI-powered travel app" loading="lazy" />
+      </div></section>
+      <section id="proof" style="--length:3.2"><div class="piece">
+        <h2>Always learning.</h2>
+        <div class="options"><button aria-pressed="true">Lottie Creator</button><button aria-pressed="false">Figma</button><button aria-pressed="false">Framer</button><button aria-pressed="false">Google UX</button></div>
+        <div class="notes"><p>Lottie Certified Creator, and Lottie Squad Creator.</p><p hidden>LottieFiles for Figma.</p><p hidden>LottieFiles for Framer.</p><p hidden>Google Foundations of UX Design.</p></div>
+        <img class="flat" src={base + "work/certified.webp"} alt="Lottie Certified Creator certificate awarded to Yashika Varshney" loading="lazy" />
+      </div></section>
+      <section id="travel" style="--length:3.2"><div class="piece">
+        <h2>New places give me new ideas.</h2>
+        <p>Street signs become type, photos become palettes. Scroll to take the next picture.</p>
+        <div class="options"><button aria-pressed="true">Hanoi</button><button aria-pressed="false">Bangkok</button><button aria-pressed="false">Bali</button><button aria-pressed="false">Almaty</button></div>
+        <div class="notes"><p>Hoan Kiem Lake, Vietnam</p><p hidden>Wat Arun, Thailand</p><p hidden>Uluwatu, Indonesia</p><p hidden>The Tien Shan mountains, Kazakhstan</p></div>
+        <img class="flat" src={base + "work/hanoi.webp"} alt="Illustrated postcard of Hoan Kiem Lake in Hanoi" loading="lazy" />
+      </div></section>
+      <section id="contact" style="--length:1.5"><div>
+        <h2>What are you working on?</h2>
+        <a href={"mailto:" + email}>{email}</a>
+      </div></section>
+    </main>
+    <script src="../story.ts"></script>
+  </body>
+</html>

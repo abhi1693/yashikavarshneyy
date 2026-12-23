@@ -6,3 +6,10 @@ dist/
 !.env.example
 .DS_Store
 .idea/
+
+# Regenerable lossless animation masters
+/source/renders/
+/source/renders-portrait/
+/source/film-3d/
+/source/portrait-film/
+/site/.capture/
