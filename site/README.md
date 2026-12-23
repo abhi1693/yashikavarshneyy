@@ -10,6 +10,8 @@ From this directory, run `npm ci`, `npm run check`, `npm run build`, then `npm r
 
 `src/flight.ts` plays a recording of the same scene in desktop browsers without hardware WebGL. After changing the scene, run `npm run record` to refresh `public/flight`. Add `?live` to the address to force the real-time version.
 
+`npm run share` remakes `public/share.jpg`, the picture shown when the site is shared, from the recording. Set `SITE_URL` when building, because sharing previews need full addresses.
+
 `node studio/crop.mjs` prepares the artwork in `public/work` from `../source/media`. Post screenshots are cropped to the artwork because their headers name an employer.
 
 `node studio/poses.mjs` cuts out Yashika's poses. Put each one in `../source/poses` as a PNG on solid green, framed like `reference.png` there.

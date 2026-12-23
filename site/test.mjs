@@ -40,6 +40,14 @@ test("artwork used by the page exists", () => {
   for (const [, name] of page.matchAll(/"(work\/[\w-]+\.webp)"/g)) assert.ok(existsSync(new URL("public/" + name, here)), name);
 });
 
+test("the sharing picture is a 1200x630 JPEG", () => {
+  const file = readFileSync(new URL("public/share.jpg", here));
+  let at = 2;
+  while (file[at + 1] < 0xc0 || file[at + 1] > 0xc3) at += 2 + file.readUInt16BE(at + 2);
+  assert.deepEqual([file.readUInt16BE(at + 7), file.readUInt16BE(at + 5)], [1200, 630]);
+  assert.ok(file.length < 300_000);
+});
+
 test("no employer work is shown", () => {
   for (const file of readdirSync(new URL("src/", here), { recursive: true }))
     if (/\.\w+$/.test(file)) assert.doesNotMatch(read("src/" + file), /easemytrip|easymail|\bemt|\bqms\b/i, file);

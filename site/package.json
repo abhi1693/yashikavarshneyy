@@ -8,6 +8,7 @@
     "dev": "astro dev",
     "check": "astro check",
     "test": "node --test test.mjs",
+    "share": "node studio/share.mjs",
     "record": "astro build --mode capture --outDir .capture && node studio/record.mjs"
   },
   "dependencies": {
