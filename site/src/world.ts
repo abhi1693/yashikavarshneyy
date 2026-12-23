@@ -18,7 +18,7 @@ const POSES = ["portrait", "phone", "point", "laptop", "tablet", "proud", "camer
 const seated = (pose: string) => pose === "stool" || pose === "hello";
 const POSE = [0, 8, 1, 2, 2, 3, 4, 5, 6, 7];
 /** Length of the idle performance at each stop, in seconds. Every movement repeats within it. */
-export const IDLE = 8;
+const IDLE = 8;
 const wave = (t: number, hz: number) => Math.sin(t * hz * 2 * Math.PI);
 /** 1 between two times, with short ramps. */
 const during = (t: number, a: number, b: number, ramp = 0.12) => clamp((t - a) / ramp) * clamp((b - t) / ramp);
@@ -329,9 +329,9 @@ export async function createWorld(canvas: HTMLCanvasElement, base: string, reduc
     body.castShadow = true;
     const face = new T.ShapeGeometry(outline, 10), uv = face.attributes.uv, at = face.attributes.position;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, at.getX(i) / w + 0.5, at.getY(i) / height + 0.5);
-    const front = add(g, face, new T.MeshBasicMaterial({ map: texture(source), toneMapped: false, fog: false }), 0, 0, 0.004);
+    add(g, face, new T.MeshBasicMaterial({ map: texture(source), toneMapped: false, fog: false }), 0, 0, 0.004);
     if (button) hits.push([g, button]);
-    return { actor: act(g), front, face };
+    return { actor: act(g), face };
   };
   const pick = (id: string, n: number) => `#${id} .options button:nth-child(${n + 1})`;
 
@@ -360,7 +360,6 @@ export async function createWorld(canvas: HTMLCanvasElement, base: string, reduc
   const proof = (["certified", "figma", "framer", "google"] as const).map((n, i) => board(5, n, n === "google" ? 2 : 2.45, paperEdge, pick("proof", i)));
 
   const cities = (["hanoi", "bangkok", "bali", "almaty"] as const).map((n, i) => board(6, n, 1.9, paperEdge, pick("travel", i)));
-
 
   /* Buttons on the page decide what is in front. */
   let glance = 0;
@@ -617,7 +616,6 @@ export async function createWorld(canvas: HTMLCanvasElement, base: string, reduc
   reduced.addEventListener("change", schedule);
   plan();
   resize();
-  if (import.meta.env.DEV) Object.assign(window, { studioShot: () => { frame(performance.now()); return canvas.toDataURL("image/jpeg", 0.85); } });
   if (CAPTURE)
     Object.assign(window, {
       // Where she stands in the picture, for recording her idle loops.

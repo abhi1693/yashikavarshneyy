@@ -57,9 +57,7 @@ section > div {
 h1, h2 { margin: 0; font-weight: 650; letter-spacing: -.03em; line-height: 1.12; text-wrap: balance }
 h1 { font-size: clamp(25px, min(2.3vw, 4.4vh), 42px) }
 h2 { font-size: clamp(28px, min(2.6vw, 5.4vh), 48px) }
-p, ul { margin: 1.1em 0 0; max-width: 46ch; text-wrap: pretty }
-ul { padding: 0; list-style: none }
-li { padding: .65em 0; border-top: 1px solid color-mix(in srgb, var(--text) 18%, transparent) }
+p { margin: 1.1em 0 0; max-width: 46ch; text-wrap: pretty }
 .question { color: var(--accent); font-weight: 600 }
 .notes { min-height: 4.6em; color: var(--soft) }
 .options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.7em }
@@ -89,8 +87,7 @@ button, .cta { display: inline-block; border: 0; border-radius: 40px; padding: 1
   body { font-size: 16px }
   h1 { font-size: 25px }
   h2 { font-size: 26px }
-  p, ul { margin-top: .75em }
-  li { padding: .4em 0 }
+  p { margin-top: .75em }
   .options { margin-top: 1em }
   .options button { padding: 10px 14px; font-size: 15px }
   .title { width: 86%; left: 7%; top: 11svh }

@@ -2,7 +2,7 @@
 
 The repository root and this standalone Astro project both serve this page. Root commands write to `dist/` and commands here write to `site/dist/`. Only the selected output directory is needed for hosting. For subdirectory hosting, set `SITE_URL` to the full URL including a trailing slash when building and previewing.
 
-From this directory, run `npm ci`, `npm run check`, `npm run build`, then `npm run preview -- --port 4356`. With Playwright Chromium installed, run `npm test` in another terminal in this directory. Override `PREVIEW_URL` for another port or base path.
+From this directory, run `npm ci`, `npm run check`, `npm run build`, then `npm run preview -- --port 4356`. `npm test` checks that the page, its scroll timings and the recording agree.
 
 ## The 3D studio
 
@@ -10,8 +10,6 @@ From this directory, run `npm ci`, `npm run check`, `npm run build`, then `npm r
 
 `src/flight.ts` plays a recording of the same scene in desktop browsers without hardware WebGL. After changing the scene, run `npm run record` to refresh `public/flight`. Add `?live` to the address to force the real-time version.
 
-`node studio/crop.mjs` prepares the artwork in `public/work` from her earlier media. Post screenshots are cropped to the artwork because their headers name an employer.
+`node studio/crop.mjs` prepares the artwork in `public/work` from `../source/media`. Post screenshots are cropped to the artwork because their headers name an employer.
 
 `node studio/poses.mjs` cuts out Yashika's poses. Put each one in `../source/poses` as a PNG on solid green, framed like `reference.png` there.
-
-Earlier versions are kept in `studio/archive`.

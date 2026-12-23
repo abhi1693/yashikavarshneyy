@@ -7,11 +7,8 @@
     "preview": "astro preview",
     "dev": "astro dev",
     "check": "astro check",
-    "frames": "node frames.mjs",
-    "test": "node test.mjs",
-    "render": "node studio/render.mjs",
-    "record": "astro build --mode capture --outDir .capture && node studio/record.mjs",
-    "render:portrait": "node studio/render-portrait.mjs"
+    "test": "node --test test.mjs",
+    "record": "astro build --mode capture --outDir .capture && node studio/record.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "5.3.1",

@@ -1,9 +1,9 @@
-// Prepares artwork from ../public/media for the page. Post screenshots are
+// Prepares artwork from ../source/media for the page. Post screenshots are
 // cropped to the artwork only: their headers name an employer.
 // A larger original in ../source/work, such as rewind.png, is used instead.
 import { existsSync, readdirSync } from "node:fs";
 import sharp from "sharp";
-const from = "../public/media/", files = readdirSync(from);
+const from = "../source/media/", files = readdirSync(from);
 const better = "../source/work/", originals = existsSync(better) ? readdirSync(better) : [];
 const art = {
   icons: ["0ff327f7", 22, 273, 392, 492], rewind: ["e65e7518", 22, 306, 260, 398], "rewind-2": ["e65e7518", 285, 306, 128, 129], "rewind-3": ["e65e7518", 285, 440, 128, 129],
